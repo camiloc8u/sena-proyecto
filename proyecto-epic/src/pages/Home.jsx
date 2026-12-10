@@ -70,7 +70,9 @@ export default function Home({ setVista }) {
       <Hero onOpenAuth={() => setIsLoginModalOpen(true)} />
       <Services />
       <Routines />
-      <Pricing onOpenAuth={() => setIsLoginModalOpen(true)} />
+      <Pricing 
+      onAddToCart={handleAddToCart}
+      onOpenAuth={() => setIsLoginModalOpen(true)} />
       <Menu onAddToCart={handleAddToCart} />
       <Contact />
 

@@ -42,7 +42,7 @@ function CambiarPlan({ agregarReserva }) {
     const { isConfirmed } = await Swal.fire({
       background: "#151922",
       border: "#7CFC00",
-      title: `cambiar a ${plan.nombre}?`,
+      title: `cambiar a ${plan.nombre}?, el administrador recibira la notificacion y te enviara los datos del pago`,
       showCancelButton: true,
       confirmButtonColor: "#7CFC00",
       cancelButtonColor: "#b40000"

@@ -3,9 +3,12 @@ import { Check, ChevronRight } from "lucide-react";
 
 const plans = [
   {
+    id: "plan-basico",
     name: "BÁSICO",
-    price: "60.000",
+    price: 60000,
     period: "mes",
+    image:
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
     features: [
       "Acceso al gimnasio 24/7",
       "Área de pesas y cardio",
@@ -15,9 +18,12 @@ const plans = [
     ],
   },
   {
+    id: "plan-premium",
     name: "PREMIUM",
-    price: "80.000",
+    price: 80000,
     period: "mes",
+    image:
+      "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
     features: [
       "Todo lo del plan Básico",
       "Clases grupales ilimitadas",
@@ -27,9 +33,12 @@ const plans = [
     ],
   },
   {
+    id: "plan-elite",
     name: "ELITE",
-    price: "100.000",
+    price: 100000,
     period: "mes",
+    image:
+      "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
     features: [
       "Todo lo del plan Premium",
       "4 sesiones de entrenamiento personal/mes",
@@ -40,9 +49,12 @@ const plans = [
     ],
   },
   {
+    id: "plan-anual-elite",
     name: "ANUAL ELITE",
-    price: "900.000",
+    price: 900000,
     period: "año",
+    image:
+      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
     features: [
       "Todo lo del plan Elite",
       "Ahorra $300.000 al año",
@@ -54,9 +66,23 @@ const plans = [
   },
 ];
 
-export default function Pricing({ onOpenAuth }) {
+export default function Pricing({ onAddToCart, onOpenAuth }) {
+  const handleSelectPlan = (plan) => {
+    if (!onAddToCart) return;
+
+    onAddToCart({
+      id: plan.id,
+      name: `Membresía ${plan.name} (${plan.period})`,
+      price: plan.price,
+      image: plan.image,
+    });
+  };
+
   return (
-    <section id="precios" className="py-20 bg-[#111111] text-white relative overflow-hidden">
+    <section
+      id="precios"
+      className="py-20 bg-[#111111] text-white relative overflow-hidden"
+    >
       {/* Decoración de fondo */}
       <div className="absolute top-20 right-0 opacity-10 pointer-events-none">
         <div className="flex flex-col gap-4 rotate-45">
@@ -67,7 +93,6 @@ export default function Pricing({ onOpenAuth }) {
       </div>
 
       <div className="container mx-auto px-4">
-        
         {/* Cabecera de la sección */}
         <div className="text-center mb-16">
           <div className="inline-block mb-4 px-6 py-2 border-2 border-[#99FF00] bg-[#99FF00]/10 rounded-full">
@@ -85,9 +110,9 @@ export default function Pricing({ onOpenAuth }) {
 
         {/* Tarjetas de precios */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-          {plans.map((plan, index) => (
+          {plans.map((plan) => (
             <div
-              key={index}
+              key={plan.id}
               className="p-8 relative overflow-hidden text-white rounded-xl transition-all duration-300 flex flex-col justify-between"
               style={{
                 backgroundColor: "#1a1a1a",
@@ -96,7 +121,8 @@ export default function Pricing({ onOpenAuth }) {
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "#99FF00";
                 e.currentTarget.style.transform = "translateY(-5px)";
-                e.currentTarget.style.boxShadow = "0 10px 25px rgba(153, 255, 0, 0.15)";
+                e.currentTarget.style.boxShadow =
+                  "0 10px 25px rgba(153, 255, 0, 0.15)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = "#333333";
@@ -106,7 +132,10 @@ export default function Pricing({ onOpenAuth }) {
             >
               {/* Decoración esquina */}
               <div className="absolute top-0 left-0 flex gap-1 opacity-20 pointer-events-none">
-                <ChevronRight className="w-8 h-8" style={{ color: "#99FF00" }} />
+                <ChevronRight
+                  className="w-8 h-8"
+                  style={{ color: "#99FF00" }}
+                />
                 <ChevronRight className="w-8 h-8 text-white" />
               </div>
 
@@ -116,8 +145,15 @@ export default function Pricing({ onOpenAuth }) {
                 </h3>
 
                 <div className="mb-6">
-                  <span className="text-3xl font-semibold align-top" style={{ color: "#99FF00" }}>$</span>
-                  <span className="text-4xl lg:text-5xl font-bold text-white">{plan.price}</span>
+                  <span
+                    className="text-3xl font-semibold align-top"
+                    style={{ color: "#99FF00" }}
+                  >
+                    $
+                  </span>
+                  <span className="text-4xl lg:text-5xl font-bold text-white">
+                    {plan.price.toLocaleString("es-CO")}
+                  </span>
                   <span className="text-sm text-gray-400 ml-1">
                     /{plan.period}
                   </span>
@@ -126,7 +162,10 @@ export default function Pricing({ onOpenAuth }) {
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center rounded mt-0.5" style={{ backgroundColor: "#99FF00" }}>
+                      <div
+                        className="w-5 h-5 flex-shrink-0 flex items-center justify-center rounded mt-0.5"
+                        style={{ backgroundColor: "#99FF00" }}
+                      >
                         <Check className="w-3.5 h-3.5 text-[#111111]" />
                       </div>
                       <span className="text-xs lg:text-sm text-gray-300 leading-relaxed">
@@ -139,8 +178,7 @@ export default function Pricing({ onOpenAuth }) {
 
               <button
                 type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#modalLogin"
+                onClick={() => handleSelectPlan(plan)}
                 className="w-full py-3.5 rounded-lg font-bold transition-all uppercase tracking-wider text-sm cursor-pointer"
                 style={{
                   backgroundColor: "#99FF00",
